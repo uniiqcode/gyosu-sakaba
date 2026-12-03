@@ -90,15 +90,30 @@ def clean_title(title, rules=None):
     # 【】の中はふつう「業務スーパー」「3ステップ」などの飾りなので消す。
     # ただし料理名が【】の中にだけある（外に料理の言葉がない）ときは、【】の中を使う
     sections = (rules or load_toml("rules.toml"))["section"]
+    # 「〇〇」の作り方 のように、かぎかっこで料理名を示しているときは、その中を使う
+    m = re.search(r"[「『]([^」』]+)[」』]\s*(の?作り方|の?レシピ)?\s*(?:[【\[［(（].*)?$", t)
+    if m and _first(sections, m.group(1))[0]:
+        t = m.group(1)
+    t = re.sub(r"[#＃♯]\d+", " ", t)   # 「#95」のような回数の番号（後ろに料理名が続くことがある）
     outside = re.sub(BRACKET, " ", t)
     inside = [s for s in re.findall(BRACKET, t) if _first(sections, s)[0]]
     t = inside[0] if inside and not _first(sections, outside)[0] else outside
     t = re.sub(r"[#＃♯]\S*", " ", t)   # ハッシュタグ（半角・全角の # と ♯）を消す
-    t = re.sub(r"(業務用?スーパー|業スー)の?|の?(簡単|激うま|絶品|最強|節約)?レシピ", " ", t)   # 「業務スーパーの」は「の」まで消す
+    t = re.sub(r"(業務用?スーパー|業スー)(で発見|の|で)?|の?(簡単|激うま|絶品|最強|節約)?レシピ|の?作り方", " ", t)   # 「業務スーパーの」は「の」まで消す
     t = re.sub(r"[^\w\sぁ-んァ-ヶー一-龠々〆・&＆]", " ", t)  # 絵文字や記号を消す
     t = re.sub(r"\s+", " ", t).strip(" ・")
     t = re.sub(r"^(の|で|を|は)\s*", "", t)   # 「業スーの〇〇」の「の」など
+    if len(t) > 24:   # 長いときは、料理の言葉がある区切りだけを残す（途中で切れた料理名にしないため）
+        chunks = [c for c in t.split(" ") if _first(sections, c)[0]]
+        if chunks and len(" ".join(chunks)) >= 6:   # 短すぎる（「トースト」だけなど）なら元のまま
+            t = " ".join(chunks)
     return t[:30] or title[:30]
+
+
+def title_key(title):
+    """ほぼ同じタイトル（ショート版と通常版、#shorts の有無など）を同じものとみなすための鍵。"""
+    t = re.sub(r"[#＃♯]\S*", "", title)
+    return re.sub(r"[^\wぁ-んァ-ヶー一-龠々]", "", t).lower()
 
 
 def title_reject(title, rules):
