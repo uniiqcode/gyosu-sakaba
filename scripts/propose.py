@@ -8,6 +8,7 @@
   区分の中では投稿日が新しいものから（古い動画・記事の商品は、もう売っていないかもしれないため）。
   「未分類」は、ほかの区分のストックがない時だけ使う
 - 選び方（まとめ）: 投稿日が新しいものから
+- タイトルがほぼ同じもの（ショート版と通常版、#shorts の有無など）は、ページ・予定にあれば選ばない。ストックの中で重なれば新しい投稿だけ
 - ストック（data/stock.json）は変えない。マージして載せた品は、次の収集の時にストックから外れる
 """
 import datetime
@@ -53,6 +54,19 @@ def balanced(stock, recipes, days):
     return chosen
 
 
+def unique(stock, recipes):
+    """タイトルがほぼ同じもの（ショート版と通常版など）を外す。予定・ページにすでにあるものと、
+    ストックの中での重複（新しい投稿を残す）の両方。"""
+    seen = {gyosu.title_key(r["title"]) for r in recipes}
+    out = []
+    for x in sorted(stock, key=lambda x: x.get("posted") or "", reverse=True):
+        k = gyosu.title_key(x["title"])
+        if k not in seen:
+            seen.add(k)
+            out.append(x)
+    return out
+
+
 def pick(stock, kind):
     cands = ranked(stock, kind)
     return cands[0] if cands else None
@@ -77,6 +91,7 @@ def main(days=7):
     today = gyosu.today()
     published = {gyosu.normalize_url(r["url"]) for r in recipes}
     stock = [x for x in stock if gyosu.normalize_url(x["url"]) not in published]
+    stock = unique(stock, recipes)
     ones, sets = balanced(stock, recipes, days), ranked(stock, "set")[:days]
     start = first_day(recipes, today)
 

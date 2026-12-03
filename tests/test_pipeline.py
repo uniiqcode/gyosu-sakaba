@@ -98,6 +98,21 @@ class Classify(unittest.TestCase):
         self.assertEqual(gyosu.clean_title("おかわりしたくなる‼︎【きのこ&ツナの炊き込みごはん】"), "きのこ&ツナの炊き込みごはん")
         # 外に料理名があれば、【】の中は飾りとして消す
         self.assertEqual(gyosu.clean_title("【ワンパン煮込み】業務スーパーの鶏で照り焼き"), "鶏で照り焼き")
+        # 「〇〇」の作り方 は、かぎかっこの中を使う
+        self.assertEqual(gyosu.clean_title("【フライパンで煮るだけ！】味が染み染み「やみつき鶏うずら大根煮」の作り方【kattyanneru】"), "やみつき鶏うずら大根煮")
+        # 【#95料理名#shorts】 の回数の番号とタグを落とす
+        self.assertEqual(gyosu.clean_title("【#95ささみチリソース#shorts 】せめて体だけでも保っていきたい【心はもう無理です】"), "ささみチリソース")
+        # 「業務スーパーで発見！」の「発見」を残さない
+        self.assertEqual(gyosu.clean_title("業務スーパーで発見！冷凍庫に常備したい神食品7選 #shorts"), "冷凍庫に常備したい神食品7選")
+        # 長いときは料理の言葉がある区切りだけを残す
+        self.assertEqual(gyosu.clean_title("【業スー×日清食品】これ絶対うまいレシピ♪ごま濃厚!!坦々チキンラーメン これはうまかった"), "坦々チキンラーメン")
+
+    def test_title_key_and_unique(self):
+        a = {"title": "業務スーパーで見かけたら即買いする冷凍食品6選#shorts", "posted": "2026-11-20"}
+        b = {"title": "業務スーパーで見かけたら即買いする冷凍食品6選", "posted": "2026-11-21"}
+        self.assertEqual(gyosu.title_key(a["title"]), gyosu.title_key(b["title"]))
+        self.assertEqual(propose.unique([a, b], []), [b])   # ストックの中で重なれば新しい投稿だけ
+        self.assertEqual(propose.unique([a], [b]), [])      # ページ・予定にあれば選ばない
 
     def test_review(self):
         self.assertEqual(gyosu.classify("【業務スーパー】しめじの値段が198円 実際に使ってみた感想", "レシピ"), "商品の感想")
