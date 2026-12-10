@@ -3313,5 +3313,39 @@
   "kind": "one",
   "hitote": false,
   "official": false
+ },
+ {
+  "id": "f2dd5ce789",
+  "url": "https://www.youtube.com/watch?v=g39r3xjh2KU",
+  "title": "ちょっぴり肉付きひざ軟骨から揚げ｜業務スーパー",
+  "source": "youtube",
+  "channel": "業務スーパー公式チャンネル",
+  "posted": "2026-12-09",
+  "found": "2026-12-10",
+  "dish": "ちょっぴり肉付きひざ軟骨から揚げ",
+  "section": "揚げ物",
+  "item_group": "魚介",
+  "gyosu_item": "たこ",
+  "seasoning": null,
+  "kind": "one",
+  "hitote": false,
+  "official": true
+ },
+ {
+  "id": "f175419f76",
+  "url": "https://www.youtube.com/watch?v=2BbXydAvKtk",
+  "title": "寄り道食堂【炊飯器で簡単調理】スパイシー＆具だくさん カレー風味の炊き込みご飯 #030   #キャンプ飯　#安い #寄り道食堂 #ごはんと焚き火  #業務スーパー #料理 #グルメ　#後片付け",
+  "source": "youtube",
+  "channel": "寄り道食堂",
+  "posted": "2026-11-25",
+  "found": "2026-12-10",
+  "dish": "スパイシー＆具だくさん カレー風味の炊き込みご飯",
+  "section": "〆",
+  "item_group": "魚介",
+  "gyosu_item": "ツナ",
+  "seasoning": null,
+  "kind": "one",
+  "hitote": false,
+  "official": false
  }
 ]
