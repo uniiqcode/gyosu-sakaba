@@ -3755,5 +3755,39 @@
   "kind": "one",
   "hitote": false,
   "official": false
+ },
+ {
+  "id": "54af424471",
+  "url": "https://www.youtube.com/watch?v=0xGO12zX34A",
+  "title": "「ストレイシープのポーと作る❗業務スーパーの食材とパスタソースだけで作る堅焼ききしめん‼️」 #パスタソース  #業務スーパー #5分アレンジ #きしめん #113",
+  "source": "youtube",
+  "channel": "yoshi",
+  "posted": "2026-12-16",
+  "found": "2026-12-16",
+  "dish": "食材とパスタソースだけで作る堅焼ききしめん",
+  "section": "〆",
+  "item_group": "麺・粉もの",
+  "gyosu_item": "パスタ",
+  "seasoning": null,
+  "kind": "one",
+  "hitote": false,
+  "official": false
+ },
+ {
+  "id": "ed54a940ba",
+  "url": "https://www.youtube.com/watch?v=UbsLYkjczaU",
+  "title": "業スーのチキンカツ減量にちょっとぼやく日の、淡々とお昼を作る34秒 #shorts ​#業務スーパー​#日常Vlog​ #料理",
+  "source": "youtube",
+  "channel": "ロイカの余白 / 雑多な日常",
+  "posted": "2026-12-01",
+  "found": "2026-12-16",
+  "dish": "チキンカツ減量にちょっとぼやく日の",
+  "section": "揚げ物",
+  "item_group": "肉",
+  "gyosu_item": "チキン",
+  "seasoning": null,
+  "kind": "one",
+  "hitote": false,
+  "official": false
  }
 ]
